@@ -25,7 +25,6 @@
             surface: '#141414',
             acid: '#c8ff00',
             paper: '#f5f4f0',
-            paperAlt: '#eae8e0',
             ink: '#111111',
           },
           fontFamily: {
@@ -39,7 +38,7 @@
   </script>
 
   <style>
-    /* Overlay sutil de grano fotográfico (Film Grain) no intrusivo */
+    /* Textura sutil de grano fotográfico (Film Grain) fija sin bloquear interacciones */
     .film-grain {
       position: fixed;
       inset: 0;
@@ -47,15 +46,15 @@
       height: 100%;
       pointer-events: none;
       z-index: 40;
-      opacity: 0.045;
+      opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     html:not(.dark) .film-grain {
-      opacity: 0.035;
+      opacity: 0.03;
     }
 
-    /* Animación suave para tarjetas de galería */
+    /* Animación suave para la aparición de tarjetas */
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -71,7 +70,7 @@
       animation: fadeUp 0.35s ease-out both;
     }
 
-    /* Ocultar scrollbar horizontal en barra de filtros móvil */
+    /* Ocultar barra de scroll horizontal en filtros móviles */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -82,11 +81,11 @@
   </style>
 </head>
 
-<body class="bg-paper text-ink dark:bg-void dark:text-[#f4f4f0] font-sans antialiased selection:bg-acid selection:text-void transition-colors duration-300 overflow-x-hidden">
+<body class="bg-paper text-ink dark:bg-void dark:text-[#f5f5f5] font-sans antialiased selection:bg-acid selection:text-void transition-colors duration-300 overflow-x-hidden">
   <!-- Textura sutil de grano fotográfico -->
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Inputs ocultos para carga de archivos locales (masiva e individual) -->
+  <!-- Inputs ocultos para carga local de fotografías (masiva e individual) -->
   <input
     type="file"
     id="bulk-photo-input"
@@ -106,12 +105,12 @@
   <!-- ===================================================================== -->
   <!-- BARRA DE NAVEGACIÓN FIJA                                              -->
   <!-- ===================================================================== -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-paper/85 dark:bg-void/85 backdrop-blur-md border-b border-neutral-300/80 dark:border-[#262626]">
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 dark:bg-void/90 backdrop-blur-md border-b border-black/10 dark:border-white/[0.12]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Marca -->
       <a
         href="#inicio"
-        class="font-display text-base sm:text-lg font-extrabold tracking-[0.14em] uppercase flex items-center gap-2.5 group"
+        class="font-display text-base sm:text-lg font-extrabold tracking-[0.14em] uppercase flex items-center gap-2.5 group shrink-0"
       >
         <span class="w-2.5 h-2.5 rounded-full bg-ink dark:bg-acid group-hover:scale-125 transition-transform"></span>
         <span>ALFREDO MUCA</span>
@@ -119,30 +118,29 @@
 
       <!-- Enlaces de escritorio -->
       <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-[0.16em]" aria-label="Navegación principal">
-        <a href="#inicio" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Inicio</a>
-        <a href="#galeria" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Galería</a>
-        <a href="#flyers" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Flyers</a>
-        <a href="#sobre-mi" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Sobre mí</a>
-        <a href="#servicios" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Servicios</a>
-        <a href="#contacto" class="text-neutral-600 dark:text-[#9a9a95] hover:text-ink dark:hover:text-acid transition-colors">Contacto</a>
+        <a href="#galeria" class="text-neutral-600 dark:text-[#a1a1aa] hover:text-ink dark:hover:text-acid transition-colors">Galería</a>
+        <a href="#flyers" class="text-neutral-600 dark:text-[#a1a1aa] hover:text-ink dark:hover:text-acid transition-colors">Flyers</a>
+        <a href="#sobre-mi" class="text-neutral-600 dark:text-[#a1a1aa] hover:text-ink dark:hover:text-acid transition-colors">Sobre mí</a>
+        <a href="#servicios" class="text-neutral-600 dark:text-[#a1a1aa] hover:text-ink dark:hover:text-acid transition-colors">Servicios</a>
+        <a href="#contacto" class="text-neutral-600 dark:text-[#a1a1aa] hover:text-ink dark:hover:text-acid transition-colors">Contacto</a>
       </nav>
 
-      <!-- Controles: Modo Claro/Oscuro y Menú Móvil -->
+      <!-- Controles: Tema y Menú Móvil -->
       <div class="flex items-center gap-2.5">
         <button
           id="theme-toggle"
           type="button"
-          class="p-2.5 rounded-full border border-neutral-300 dark:border-[#262626] bg-paperAlt dark:bg-surface text-ink dark:text-[#f4f4f0] hover:border-ink dark:hover:border-acid transition-colors"
+          class="p-2.5 rounded-full border border-black/15 dark:border-white/[0.12] bg-white dark:bg-surface text-ink dark:text-[#f5f5f5] hover:border-ink dark:hover:border-acid transition-colors"
           aria-label="Cambiar entre modo claro y oscuro"
           title="Cambiar tema"
         >
-          <!-- Icono Sol (visible en modo oscuro) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <!-- Sol (visible en modo oscuro) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
             <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
           </svg>
-          <!-- Icono Luna (visible en modo claro) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <!-- Luna (visible en modo claro) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
           </svg>
         </button>
@@ -150,7 +148,7 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="md:hidden p-2.5 rounded-full border border-neutral-300 dark:border-[#262626] bg-paperAlt dark:bg-surface text-ink dark:text-[#f4f4f0]"
+          class="md:hidden p-2.5 rounded-full border border-black/15 dark:border-white/[0.12] bg-white dark:bg-surface text-ink dark:text-[#f5f5f5]"
           aria-label="Abrir menú de navegación"
           aria-expanded="false"
         >
@@ -167,57 +165,56 @@
     <!-- Menú desplegable móvil -->
     <div
       id="mobile-menu"
-      class="hidden md:hidden border-t border-neutral-300/80 dark:border-[#262626] bg-paper dark:bg-void px-5 py-6"
+      class="hidden md:hidden border-t border-black/10 dark:border-white/[0.12] bg-paper dark:bg-void px-5 py-6"
     >
       <nav class="flex flex-col gap-4 font-mono text-sm uppercase tracking-[0.16em]" aria-label="Navegación móvil">
-        <a href="#inicio" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">00 // Inicio</a>
-        <a href="#galeria" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">01 // Galería</a>
-        <a href="#flyers" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">02 // Flyers</a>
-        <a href="#sobre-mi" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">03 // Sobre mí</a>
-        <a href="#servicios" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">04 // Servicios</a>
-        <a href="#contacto" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f4f4f0] hover:text-ink dark:hover:text-acid">05 // Contacto</a>
+        <a href="#galeria" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f5f5f5] hover:text-ink dark:hover:text-acid">01 // Galería</a>
+        <a href="#flyers" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f5f5f5] hover:text-ink dark:hover:text-acid">02 // Flyers</a>
+        <a href="#sobre-mi" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f5f5f5] hover:text-ink dark:hover:text-acid">03 // Sobre mí</a>
+        <a href="#servicios" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f5f5f5] hover:text-ink dark:hover:text-acid">04 // Servicios</a>
+        <a href="#contacto" class="mobile-link py-1.5 text-neutral-700 dark:text-[#f5f5f5] hover:text-ink dark:hover:text-acid">05 // Contacto</a>
       </nav>
     </div>
   </header>
 
   <main>
     <!-- =================================================================== -->
-    <!-- HERO EDITORIAL                                                      -->
+    <!-- HERO (PORTADA)                                                      -->
     <!-- =================================================================== -->
     <section
       id="inicio"
-      class="relative min-h-[88vh] flex items-center pt-28 pb-20 sm:pt-36 sm:pb-28 border-b border-neutral-300/80 dark:border-[#262626]"
+      class="relative min-h-[86vh] flex items-center pt-28 pb-20 sm:pt-36 sm:pb-28 border-b border-black/10 dark:border-white/[0.12]"
     >
       <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full">
         <div class="max-w-4xl space-y-7">
           <!-- Etiqueta monoespaciada -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-[#262626] bg-paperAlt/80 dark:bg-surface">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-black/15 dark:border-white/[0.12] bg-white dark:bg-surface">
             <span class="w-2 h-2 rounded-full bg-ink dark:bg-acid animate-pulse"></span>
             <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-neutral-700 dark:text-acid">
-              PORTAFOLIO FOTOGRÁFICO // ESTUDIANTE
+              PORTAFOLIO FOTOGRÁFICO // 14 OBRAS SELECCIONADAS
             </span>
           </div>
 
           <!-- Título principal -->
           <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.75rem] font-extrabold uppercase tracking-tight leading-[0.95]">
             ALFREDO<br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ink via-neutral-600 to-ink dark:from-[#f4f4f0] dark:via-acid dark:to-[#f4f4f0]">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ink via-neutral-600 to-ink dark:from-[#f5f5f5] dark:via-acid dark:to-[#f5f5f5]">
               MUCA
             </span>
           </h1>
 
-          <!-- Subtítulo -->
-          <p class="text-base sm:text-xl text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed max-w-2xl">
-            Fotografía alternativa, callejera y gráfica experimental. Retratos crudos, luz puntual, texturas urbanas y flyers con estética fanzine desde una mirada joven y fuera de lo convencional.
+          <!-- Subtítulo en primera persona -->
+          <p class="text-base sm:text-xl text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed max-w-2xl">
+            Soy un fotógrafo joven y estudiante con una visión alternativa de la imagen. Me mueve lo urbano, el blanco y negro crudo, los ensayos escénicos de la facultad y el diseño gráfico con espíritu fanzine.
           </p>
 
-          <!-- Botones de acción -->
+          <!-- Botones CTA -->
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
             <a
               href="#galeria"
               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-xs font-semibold uppercase tracking-[0.16em] hover:opacity-90 transition-opacity"
             >
-              <span>Explorar Galería</span>
+              <span>Ver Galería</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
               </svg>
@@ -225,60 +222,71 @@
 
             <a
               href="#flyers"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-neutral-400 dark:border-[#262626] bg-transparent hover:border-ink dark:hover:border-acid font-mono text-xs uppercase tracking-[0.16em] transition-colors"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-black/20 dark:border-white/[0.15] bg-transparent hover:border-ink dark:hover:border-acid font-mono text-xs uppercase tracking-[0.16em] transition-colors"
             >
               <span>Ver Flyers</span>
             </a>
           </div>
         </div>
 
-        <!-- Pie de métricas del Hero -->
-        <div class="mt-16 pt-8 border-t border-neutral-300/70 dark:border-[#262626] grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs">
+        <!-- Resumen técnico inferior -->
+        <div class="mt-16 pt-8 border-t border-black/10 dark:border-white/[0.12] grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs">
           <div>
-            <p class="text-neutral-500 dark:text-[#9a9a95] uppercase tracking-[0.15em]">Series Activas</p>
-            <p class="mt-1 text-ink dark:text-[#f4f4f0] font-medium">Fac / B/N / Lo Urbano / Flyers</p>
+            <p class="text-neutral-500 dark:text-[#a1a1aa] uppercase tracking-[0.15em]">Series</p>
+            <p class="mt-1 text-ink dark:text-[#f5f5f5] font-medium">Fac / B/N / Lo Urbano / Flyers</p>
           </div>
           <div>
-            <p class="text-neutral-500 dark:text-[#9a9a95] uppercase tracking-[0.15em]">Archivo</p>
-            <p class="mt-1 text-ink dark:text-[#f4f4f0] font-medium">14 Obras Seleccionadas</p>
+            <p class="text-neutral-500 dark:text-[#a1a1aa] uppercase tracking-[0.15em]">Archivo</p>
+            <p class="mt-1 text-ink dark:text-[#f5f5f5] font-medium">14 Obras Seleccionadas</p>
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <p class="text-neutral-500 dark:text-[#9a9a95] uppercase tracking-[0.15em]">Estética</p>
-            <p class="mt-1 text-ink dark:text-acid font-medium">Fanzine // Alto Contraste</p>
+            <p class="text-neutral-500 dark:text-[#a1a1aa] uppercase tracking-[0.15em]">Estética</p>
+            <p class="mt-1 text-ink dark:text-acid font-medium">Urbano // Fanzine</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- GALERÍA UNIFICADA (#galeria)                                        -->
+    <!-- SECCIÓN 01 — GALERÍA UNIFICADA (#galeria)                           -->
     <!-- =================================================================== -->
-    <section id="galeria" class="py-20 sm:py-28 border-b border-neutral-300/80 dark:border-[#262626]">
+    <section id="galeria" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/[0.12]">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <!-- Encabezado de sección -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div class="space-y-3">
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-              01 / Archivo Fotográfico
-            </p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
-              Galería
-            </h2>
-          </div>
+        <div class="space-y-3 mb-8">
+          <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
+            01 / ARCHIVO VISUAL
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+            GALERÍA
+          </h2>
+        </div>
 
-          <!-- Barra discreta para cargar fotos locales en la vista previa -->
-          <div class="flex flex-wrap items-center gap-3">
+        <!-- Banner discreto para cargar fotos locales (aparece automáticamente si alguna imagen falla al cargar) -->
+        <div
+          id="local-upload-banner"
+          class="hidden mb-8 p-4 sm:p-5 rounded-2xl border border-black/15 dark:border-white/[0.12] bg-white dark:bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div class="space-y-1">
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink dark:text-acid font-semibold">
+              Vista previa local detectada
+            </p>
+            <p class="text-xs sm:text-sm text-neutral-600 dark:text-[#a1a1aa]">
+              Si tus fotos aún no aparecen aquí, selecciónalas desde tu dispositivo para cargarlas al instante en la Galería, Flyers y Lightbox.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
             <button
               id="bulk-upload-btn"
               type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-neutral-400 dark:border-[#262626] bg-paperAlt dark:bg-surface hover:border-ink dark:hover:border-acid font-mono text-[11px] uppercase tracking-[0.14em] transition-colors"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
             >
-              <svg class="w-4 h-4 text-ink dark:text-acid" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4"></path>
               </svg>
               <span>Cargar tus fotos desde tu dispositivo</span>
             </button>
-            <span id="upload-status" class="font-mono text-[11px] text-neutral-500 dark:text-[#9a9a95] hidden"></span>
+            <span id="upload-status" class="font-mono text-[11px] text-neutral-500 dark:text-[#a1a1aa] hidden"></span>
           </div>
         </div>
 
@@ -289,322 +297,287 @@
           role="tablist"
           aria-label="Filtrar fotografías por categoría"
         >
-          <!-- Renderizado dinámicamente por JS -->
+          <!-- Generado dinámicamente por JS -->
         </div>
 
-        <!-- Cuadrícula editorial responsiva -->
+        <!-- Cuadrícula responsiva limpia -->
         <div
           id="gallery-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          <!-- Renderizado dinámicamente por JS -->
+          <!-- Generado dinámicamente por JS -->
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECCIÓN DEDICADA: FLYERS (#flyers)                                  -->
+    <!-- SECCIÓN 02 — FLYERS (#flyers)                                       -->
     <!-- =================================================================== -->
-    <section id="flyers" class="py-20 sm:py-28 border-b border-neutral-300/80 dark:border-[#262626]">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div class="max-w-2xl space-y-3">
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-              02 / Gráfica, Collage &amp; Fanzine
-            </p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
-              Flyers
-            </h2>
-            <p class="text-sm sm:text-base text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Piezas donde la fotografía se cruza con el diseño gráfico, texturas de fotocopia, tipografía intervenida y cultura alternativa. Exhibidos en formato cartel completo sin recortes.
-            </p>
-          </div>
-
-          <span class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-[#9a9a95]">
-            Edición Gráfica // 02 Carteles
-          </span>
-        </div>
-
-        <!-- Exhibición de carteles: 2 columnas en escritorio, 1 en móvil -->
-        <div id="flyers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Renderizado dinámicamente por JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECCIÓN SOBRE MÍ (#sobre-mi)                                        -->
-    <!-- =================================================================== -->
-    <section id="sobre-mi" class="py-20 sm:py-28 bg-paperAlt/60 dark:bg-surface/60 border-b border-neutral-300/80 dark:border-[#262626]">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5 space-y-4">
-          <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-            03 / Sobre Mí
-          </p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
-            Mirada cruda, sin poses rígidas.
-          </h2>
-        </div>
-
-        <div class="lg:col-span-7 space-y-8">
-          <div class="space-y-4 text-base sm:text-lg text-neutral-700 dark:text-[#d4d4ce] font-light leading-relaxed">
-            <p>
-              Soy <strong class="font-semibold text-ink dark:text-[#f4f4f0]">Alfredo Muca</strong>, fotógrafo joven y estudiante. Mi trabajo nace en la calle, en los pasillos de la facultad y en esos instantes donde la luz es mínima pero la atmósfera lo dice todo.
-            </p>
-            <p>
-              Me interesan los retratos crudos, el blanco y negro de alto contraste, los detalles urbanos y la experimentación gráfica a través de flyers y fanzines. Busco que cada imagen tenga textura, intención y carácter propio.
-            </p>
-          </div>
-
-          <!-- Tres bloques técnicos concisos -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-5 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paper dark:bg-void">
-              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-2">
-                Enfoque
-              </p>
-              <p class="text-sm font-medium text-ink dark:text-[#f4f4f0]">
-                Urbano / Alternativo / Escénico
-              </p>
-            </div>
-
-            <div class="p-5 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paper dark:bg-void">
-              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-2">
-                Estética
-              </p>
-              <p class="text-sm font-medium text-ink dark:text-[#f4f4f0]">
-                Alto contraste, grano y luz natural o flash directo
-              </p>
-            </div>
-
-            <div class="p-5 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paper dark:bg-void">
-              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-2">
-                Estado
-              </p>
-              <p class="text-sm font-medium text-ink dark:text-[#f4f4f0]">
-                Estudiante y disponible para colaboraciones
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECCIÓN SERVICIOS — "Hagamos algo distinto" (#servicios)            -->
-    <!-- =================================================================== -->
-    <section id="servicios" class="py-20 sm:py-28 border-b border-neutral-300/80 dark:border-[#262626]">
+    <section id="flyers" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/[0.12]">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="max-w-2xl space-y-3 mb-12">
           <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-            04 / Servicios
+            02 / DISEÑO GRÁFICO &amp; CARTEL
           </p>
           <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
-            Hagamos algo distinto
+            FLYERS
           </h2>
-          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#9a9a95] font-light">
+          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+            Piezas gráficas donde la fotografía se mezcla con collage, grano marcado y tipografía alternativa. Exhibidos en formato completo sin recortes.
+          </p>
+        </div>
+
+        <!-- Cuadrícula dedicada de 2 carteles -->
+        <div id="flyers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Generado dinámicamente por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 03 — SOBRE MÍ (#sobre-mi)                                   -->
+    <!-- =================================================================== -->
+    <section id="sobre-mi" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/[0.12]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Encabezado y biografía -->
+        <div class="max-w-3xl space-y-5 mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
+            03 / PERFIL
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+            SOBRE MÍ
+          </h2>
+          <p class="text-base sm:text-lg text-neutral-700 dark:text-[#d4d4d8] font-light leading-relaxed">
+            Soy <strong class="font-semibold text-ink dark:text-[#f5f5f5]">Alfredo Muca</strong>, fotógrafo joven y estudiante. Me interesa documentar lo que pasa fuera de lo pulido: el pulso de la calle, la intensidad del flash directo en blanco y negro, los ensayos escénicos de la facultad y el lenguaje gráfico del fanzine.
+          </p>
+        </div>
+
+        <!-- 3 bloques técnicos bien alineados -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <div class="min-w-0 w-full p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-3">
+              01 // ENFOQUE
+            </p>
+            <h3 class="font-display text-xl font-bold uppercase mb-2">Mirada Alternativa</h3>
+            <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+              Fotografía urbana, retrato crudo, iluminación de alto contraste, escena universitaria y experimentación gráfica.
+            </p>
+          </div>
+
+          <div class="min-w-0 w-full p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-3">
+              02 // EQUIPO
+            </p>
+            <h3 class="font-display text-xl font-bold uppercase mb-2">Flujo Híbrido</h3>
+            <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+              Cámara digital, lentes luminosos para poca luz, flash directo y edición enfocada en textura, grano y carácter.
+            </p>
+          </div>
+
+          <div class="min-w-0 w-full p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid mb-3">
+              03 // DISPONIBILIDAD
+            </p>
+            <h3 class="font-display text-xl font-bold uppercase mb-2">Abierto a Proyectos</h3>
+            <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+              Estudiante activo disponible para sesiones personales, cobertura de escena independiente y colaboraciones creativas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 04 — SERVICIOS Y COLABORACIONES (#servicios)                -->
+    <!-- =================================================================== -->
+    <section id="servicios" class="py-20 sm:py-28 border-b border-black/10 dark:border-white/[0.12]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Encabezado SEPARADO ARRIBA a ancho completo -->
+        <div class="w-full max-w-3xl space-y-3">
+          <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
+            04 / SERVICIOS Y COLABORACIONES
+          </p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+            HAGAMOS ALGO DISTINTO
+          </h2>
+          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
             Propuestas visuales pensadas para personas, proyectos culturales y artistas que buscan una identidad auténtica.
           </p>
         </div>
 
-        <!-- 3 tarjetas editoriales limpias (sin botones de cotizar) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">01 // RETRATO</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Sesiones Urbanas &amp; Retrato Alternativo
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Sesiones callejeras o en locaciones con carácter, explorando luz natural, flash directo y blanco y negro con estética espontánea.
-            </p>
+        <!-- Cuadrícula limpia de 3 tarjetas SIN botones de cotizar -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <!-- Tarjeta 1 -->
+          <article class="min-w-0 w-full flex flex-col justify-between p-8 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface overflow-hidden hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-4">
+              <span class="block font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
+                01 // RETRATO
+              </span>
+              <h3 class="font-display text-2xl font-bold uppercase leading-snug break-words">
+                Retrato Urbano &amp; Editorial
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+                Sesiones en locaciones reales con dirección relajada, explorando luz natural, flash directo y blanco y negro con actitud.
+              </p>
+            </div>
+            <ul class="mt-6 pt-5 border-t border-black/10 dark:border-white/[0.12] space-y-2 font-mono text-xs text-neutral-600 dark:text-[#a1a1aa]">
+              <li>— Dirección visual en calle o interior</li>
+              <li>— Selección editada en color y B/N</li>
+              <li>— Entrega digital en alta resolución</li>
+            </ul>
           </article>
 
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">02 // EDITORIAL</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Cobertura &amp; Editorial Independiente
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Registro documental y conceptual para teatro independiente, toquines, proyectos universitarios, fanzines y arte escénico.
-            </p>
+          <!-- Tarjeta 2 -->
+          <article class="min-w-0 w-full flex flex-col justify-between p-8 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface overflow-hidden hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-4">
+              <span class="block font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
+                02 // ENSAYO
+              </span>
+              <h3 class="font-display text-2xl font-bold uppercase leading-snug break-words">
+                Cobertura Cultural &amp; Escena
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+                Registro documental y atmosférico para teatro independiente, toquines, proyectos universitarios y eventos alternativos.
+              </p>
+            </div>
+            <ul class="mt-6 pt-5 border-t border-black/10 dark:border-white/[0.12] space-y-2 font-mono text-xs text-neutral-600 dark:text-[#a1a1aa]">
+              <li>— Cobertura de ensayos y funciones</li>
+              <li>— Narrativa visual estilo documental</li>
+              <li>— Serie lista para prensa y redes</li>
+            </ul>
           </article>
 
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">03 // GRÁFICA</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Diseño de Flyers &amp; Gráfica Cultural
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Carteles, portadas y flyers que combinan fotografía propia, collage digital, grano analógico y tipografía con actitud alternativa.
-            </p>
+          <!-- Tarjeta 3 -->
+          <article class="min-w-0 w-full flex flex-col justify-between p-8 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface overflow-hidden hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-4">
+              <span class="block font-mono text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
+                03 // COLAB
+              </span>
+              <h3 class="font-display text-2xl font-bold uppercase leading-snug break-words">
+                Proyectos y Colaboraciones
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+                Trabajo conjunto con músicos, diseñadores, modelos y fanzines para crear portadas, flyers y series visuales experimentales.
+              </p>
+            </div>
+            <ul class="mt-6 pt-5 border-t border-black/10 dark:border-white/[0.12] space-y-2 font-mono text-xs text-neutral-600 dark:text-[#a1a1aa]">
+              <li>— Fotografía + diseño de flyers</li>
+              <li>— Estética collage y fanzine</li>
+              <li>— Intercambios y proyectos creativos</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECCIÓN CONTACTO DIRECTO (#contacto) — SIN FORMULARIO               -->
+    <!-- SECCIÓN 05 — CONTACTO DIRECTO (#contacto) — SIN FORMULARIO          -->
     <!-- =================================================================== -->
-    <section id="contacto" class="py-20 sm:py-28 bg-paperAlt/60 dark:bg-surface/60">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="contacto" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <!-- Encabezado -->
-        <div class="lg:col-span-5 space-y-4">
+        <div class="w-full max-w-3xl space-y-3">
           <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-            05 / Contacto Directo
+            05 / CONTACTO DIRECTO
           </p>
           <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
-            Hagamos algo distinto
+            HABLEMOS
           </h2>
-          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#9a9a95] font-light">
-            Propuestas visuales pensadas para personas, proyectos culturales y artistas que buscan una identidad auténtica.
+          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">
+            Sin formularios. Escríbeme directo por Instagram, llámame o mándame un correo para armar una sesión o colaboración.
           </p>
         </div>
 
-        <!-- 3 tarjetas editoriales limpias (sin botones de cotizar) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">01 // RETRATO</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Retrato Urbano &amp; Alternativo
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Sesiones callejeras o en locaciones con carácter, explorando luz natural, flash directo y blanco y negro con estética espontánea.
-            </p>
-          </article>
-
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">02 // ESCÉNICO</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Cobertura Creativa &amp; Escénica
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Registro documental y conceptual para teatro independiente, toquines, proyectos universitarios, fanzines y arte escénico.
-            </p>
-          </article>
-
-          <article class="p-7 rounded-2xl border border-neutral-300 dark:border-[#262626] bg-paperAlt/50 dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
-            <span class="font-mono text-xs text-neutral-500 dark:text-acid">03 // COLAB</span>
-            <h3 class="font-display text-2xl font-bold uppercase mt-3 mb-3">
-              Proyectos y Colaboraciones
-            </h3>
-            <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-              Trabajo conjunto con músicos, diseñadores, modelos y creativos independientes para desarrollar series visuales fuera de molde.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECCIÓN CONTACTO DIRECTO (#contacto) — SIN FORMULARIO               -->
-    <!-- =================================================================== -->
-    <section id="contacto" class="py-20 sm:py-28 bg-paperAlt/60 dark:bg-surface/60">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <!-- Encabezado -->
-        <div class="lg:col-span-5 space-y-4">
-          <p class="font-mono text-xs uppercase tracking-[0.24em] text-neutral-500 dark:text-acid">
-            04 / Contacto Directo
-          </p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
-            Hablemos de tu próximo proyecto.
-          </h2>
-          <p class="text-sm sm:text-base text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-            Sin formularios largos. Escríbeme directo por Instagram, llámame o mándame un correo para armar una sesión o colaboración.
-          </p>
-        </div>
-
-        <!-- 3 Tarjetas Interactivas de Contacto -->
-        <div class="lg:col-span-7 grid grid-cols-1 gap-4">
-          <!-- 1. Instagram -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-paper dark:bg-void border border-neutral-300 dark:border-[#262626] hover:border-ink dark:hover:border-acid transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0">
+        <!-- 3 tarjetas interactivas en grid limpio -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <!-- Instagram -->
+          <div class="min-w-0 w-full flex flex-col justify-between p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-2">
               <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 dark:text-acid">
-                01 // Instagram
+                01 // INSTAGRAM
               </p>
               <a
                 href="https://instagram.com/alfred0.muca"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block font-display text-xl sm:text-2xl font-bold tracking-tight hover:underline truncate"
+                class="block font-display text-xl sm:text-2xl font-bold tracking-tight hover:underline break-all"
               >
                 @alfred0.muca
               </a>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="mt-6 flex items-center gap-2.5">
               <a
                 href="https://instagram.com/alfred0.muca"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-neutral-400 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-acid dark:hover:text-void dark:hover:border-acid transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
               >
-                <span>Abrir</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
-                </svg>
+                Abrir ↗
               </a>
               <button
                 type="button"
                 onclick="copyToClipboard('@alfred0.muca', this)"
-                class="px-4 py-2.5 rounded-full border border-neutral-300 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#9a9a95] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
+                class="px-4 py-2 rounded-full border border-black/15 dark:border-white/[0.15] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#a1a1aa] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
               >
                 Copiar
               </button>
             </div>
           </div>
 
-          <!-- 2. Teléfono -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-paper dark:bg-void border border-neutral-300 dark:border-[#262626] hover:border-ink dark:hover:border-acid transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0">
+          <!-- Teléfono -->
+          <div class="min-w-0 w-full flex flex-col justify-between p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-2">
               <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 dark:text-acid">
-                02 // Teléfono
+                02 // TELÉFONO
               </p>
               <a
                 href="tel:5510987503"
-                class="block font-display text-xl sm:text-2xl font-bold tracking-tight hover:underline truncate"
+                class="block font-display text-xl sm:text-2xl font-bold tracking-tight hover:underline break-all"
               >
                 5510987503
               </a>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="mt-6 flex items-center gap-2.5">
               <a
                 href="tel:5510987503"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-neutral-400 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-acid dark:hover:text-void dark:hover:border-acid transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
               >
                 Llamar
               </a>
               <button
                 type="button"
                 onclick="copyToClipboard('5510987503', this)"
-                class="px-4 py-2.5 rounded-full border border-neutral-300 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#9a9a95] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
+                class="px-4 py-2 rounded-full border border-black/15 dark:border-white/[0.15] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#a1a1aa] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
               >
                 Copiar
               </button>
             </div>
           </div>
 
-          <!-- 3. Correo Electrónico -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-paper dark:bg-void border border-neutral-300 dark:border-[#262626] hover:border-ink dark:hover:border-acid transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0">
+          <!-- Correo -->
+          <div class="min-w-0 w-full flex flex-col justify-between p-7 rounded-2xl border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors">
+            <div class="space-y-2">
               <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 dark:text-acid">
-                03 // Correo
+                03 // CORREO
               </p>
               <a
                 href="mailto:Oderflamuca@outlook.com"
-                class="block font-display text-lg sm:text-2xl font-bold tracking-tight hover:underline break-all"
+                class="block font-display text-lg sm:text-xl font-bold tracking-tight hover:underline break-all"
               >
                 Oderflamuca@outlook.com
               </a>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="mt-6 flex items-center gap-2.5">
               <a
                 href="mailto:Oderflamuca@outlook.com"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-neutral-400 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-acid dark:hover:text-void dark:hover:border-acid transition-colors"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
               >
                 Escribir
               </a>
               <button
                 type="button"
                 onclick="copyToClipboard('Oderflamuca@outlook.com', this)"
-                class="px-4 py-2.5 rounded-full border border-neutral-300 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#9a9a95] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
+                class="px-4 py-2 rounded-full border border-black/15 dark:border-white/[0.15] font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600 dark:text-[#a1a1aa] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid transition-colors"
               >
                 Copiar
               </button>
@@ -618,17 +591,17 @@
   <!-- ===================================================================== -->
   <!-- FOOTER MINIMALISTA                                                    -->
   <!-- ===================================================================== -->
-  <footer class="py-10 px-5 sm:px-8 border-t border-neutral-300/80 dark:border-[#262626]">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500 dark:text-[#9a9a95]">
-      <p class="font-display font-bold uppercase tracking-[0.16em] text-ink dark:text-[#f4f4f0]">
-        Alfredo Muca
+  <footer class="py-10 px-5 sm:px-8 border-t border-black/10 dark:border-white/[0.12]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500 dark:text-[#a1a1aa]">
+      <p class="font-display font-bold uppercase tracking-[0.16em] text-ink dark:text-[#f5f5f5]">
+        ALFREDO MUCA
       </p>
       <div class="flex flex-wrap items-center justify-center gap-5">
         <a href="https://instagram.com/alfred0.muca" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-acid transition-colors">@alfred0.muca</a>
         <a href="tel:5510987503" class="hover:text-ink dark:hover:text-acid transition-colors">5510987503</a>
         <a href="mailto:Oderflamuca@outlook.com" class="hover:text-ink dark:hover:text-acid transition-colors">Oderflamuca@outlook.com</a>
       </div>
-      <p>&copy; <span id="current-year"></span> Alfredo Muca</p>
+      <p>&copy; <span id="current-year"></span> Alfredo Muca. Todos los derechos reservados.</p>
     </div>
   </footer>
 
@@ -637,24 +610,24 @@
   <!-- ===================================================================== -->
   <div
     id="lightbox"
-    class="fixed inset-0 z-[60] hidden bg-void/95 backdrop-blur-md text-[#f4f4f0] flex flex-col justify-between p-4 sm:p-8"
+    class="fixed inset-0 z-[60] hidden bg-void/95 backdrop-blur-md text-[#f5f5f5] flex flex-col justify-between p-4 sm:p-8"
     role="dialog"
     aria-modal="true"
     aria-label="Visor de fotografía"
   >
-    <!-- Barra superior del Lightbox -->
+    <!-- Barra superior -->
     <div class="flex items-center justify-between gap-4 font-mono text-xs">
       <div class="flex items-center gap-3">
         <span id="lb-code" class="text-acid font-semibold">FAC-01</span>
         <span class="text-neutral-600">/</span>
-        <span id="lb-category" class="uppercase tracking-[0.16em] text-neutral-400">Trabajos de Fac</span>
+        <span id="lb-category" class="uppercase tracking-[0.16em] text-[#a1a1aa]">Trabajos de Fac</span>
       </div>
       <div class="flex items-center gap-4">
-        <span id="lb-counter" class="text-neutral-400">1 / 12</span>
+        <span id="lb-counter" class="text-[#a1a1aa]">1 / 14</span>
         <button
           id="lb-close"
           type="button"
-          class="p-2 rounded-full border border-[#262626] hover:border-acid hover:text-acid transition-colors"
+          class="p-2 rounded-full border border-white/[0.15] hover:border-acid hover:text-acid transition-colors"
           aria-label="Cerrar visor"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -664,12 +637,12 @@
       </div>
     </div>
 
-    <!-- Contenedor central de imagen y botones prev/next -->
+    <!-- Área central de imagen -->
     <div id="lb-stage" class="relative flex-1 flex items-center justify-center my-4 min-h-0">
       <button
         id="lb-prev"
         type="button"
-        class="hidden sm:flex absolute left-0 z-10 p-3 rounded-full border border-[#262626] bg-void/80 hover:border-acid hover:text-acid transition-colors"
+        class="hidden sm:flex absolute left-0 z-10 p-3 rounded-full border border-white/[0.15] bg-void/80 hover:border-acid hover:text-acid transition-colors"
         aria-label="Fotografía anterior"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -687,7 +660,7 @@
       <button
         id="lb-next"
         type="button"
-        class="hidden sm:flex absolute right-0 z-10 p-3 rounded-full border border-[#262626] bg-void/80 hover:border-acid hover:text-acid transition-colors"
+        class="hidden sm:flex absolute right-0 z-10 p-3 rounded-full border border-white/[0.15] bg-void/80 hover:border-acid hover:text-acid transition-colors"
         aria-label="Siguiente fotografía"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -696,25 +669,25 @@
       </button>
     </div>
 
-    <!-- Pie del Lightbox con título, nota y controles móviles -->
-    <div class="max-w-3xl mx-auto w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#262626] pt-4">
+    <!-- Pie de Lightbox -->
+    <div class="max-w-3xl mx-auto w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-white/[0.12] pt-4">
       <div class="space-y-1">
         <h3 id="lb-title" class="font-display text-xl sm:text-2xl font-bold uppercase"></h3>
-        <p id="lb-note" class="text-sm text-neutral-400 font-light"></p>
+        <p id="lb-note" class="text-sm text-[#a1a1aa] font-light"></p>
         <p id="lb-technique" class="font-mono text-[11px] uppercase tracking-[0.14em] text-acid pt-1"></p>
       </div>
       <div class="flex sm:hidden items-center justify-between gap-3 pt-1">
         <button
           id="lb-prev-mobile"
           type="button"
-          class="flex-1 py-2.5 rounded-full border border-[#262626] font-mono text-xs uppercase tracking-[0.14em]"
+          class="flex-1 py-2.5 rounded-full border border-white/[0.15] font-mono text-xs uppercase tracking-[0.14em]"
         >
           Anterior
         </button>
         <button
           id="lb-next-mobile"
           type="button"
-          class="flex-1 py-2.5 rounded-full border border-[#262626] font-mono text-xs uppercase tracking-[0.14em]"
+          class="flex-1 py-2.5 rounded-full border border-white/[0.15] font-mono text-xs uppercase tracking-[0.14em]"
         >
           Siguiente
         </button>
@@ -723,21 +696,19 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE LA APLICACIÓN                                               -->
+  <!-- LÓGICA JAVASCRIPT                                                     -->
   <!-- ===================================================================== -->
   <script>
-    // =========================================================================
-    // 1. CATÁLOGO DE LAS 14 OBRAS REALES DE ALFREDO MUCA
-    // =========================================================================
+    // 1. Catálogo exacto de las 14 obras de Alfredo Muca
     const PHOTOS = [
-      // Categoría: Trabajos de Fac (4)
+      // Trabajos de Fac (4)
       {
         id: '1000085204',
         filename: '1000085204.jpg',
         category: 'Trabajos de Fac',
         code: 'FAC-01',
         title: 'Ensayo en Claroscuro',
-        note: 'Retrato teatral grupal con maquillaje escénico y golillas blancas bajo luz lateral dramática.',
+        note: 'Retrato grupal teatral con maquillaje escénico y golillas blancas bajo luz lateral dramática.',
         technique: 'Fotografía Digital // Luz Lateral & Claroscuro',
         orientation: 'vertical',
         isPortrait: true,
@@ -749,7 +720,7 @@
         category: 'Trabajos de Fac',
         code: 'FAC-02',
         title: 'Vigilia y Flor',
-        note: 'Retrato íntimo en clave baja iluminado únicamente por la llama cálida de una vela junto a pequeñas flores.',
+        note: 'Retrato íntimo en clave baja iluminado únicamente por la llama cálida de una vela junto a flores.',
         technique: 'Fotografía Digital // Clave Baja & Luz Puntual',
         orientation: 'horizontal',
         isPortrait: false,
@@ -761,7 +732,7 @@
         category: 'Trabajos de Fac',
         code: 'FAC-03',
         title: 'Butaca Vacía',
-        note: 'Retrato escénico en auditorio de madera con maquillaje azul y rojo y cuello plisado blanco.',
+        note: 'Retrato escénico entre butacas de teatro con maquillaje expresivo y cuello plisado blanco.',
         technique: 'Fotografía Digital // Retrato Escénico',
         orientation: 'vertical',
         isPortrait: true,
@@ -773,21 +744,21 @@
         category: 'Trabajos de Fac',
         code: 'FAC-04',
         title: 'Contraluz en Sala',
-        note: 'Retrato cálido con destello de luz superior y atmósfera granulada tipo película.',
+        note: 'Retrato en teatro con destello de luz cálida superior y textura atmosférica.',
         technique: 'Fotografía Digital // Contraluz & Flare Natural',
         orientation: 'vertical',
         isPortrait: true,
         isFlyer: false,
       },
 
-      // Categoría: B/N (4)
+      // B/N (4)
       {
         id: '1000101469',
         filename: '1000101469 (1).jpg',
         category: 'B/N',
         code: 'BN-01',
         title: 'Humo en Clave Baja',
-        note: 'Retrato monocromo de alto contraste con lentes y cigarrillo emergiendo de la sombra.',
+        note: 'Retrato monocromo de alto contraste con lentes y cigarro emergiendo de la sombra.',
         technique: 'Blanco y Negro // Alto Contraste',
         orientation: 'vertical',
         isPortrait: true,
@@ -799,7 +770,7 @@
         category: 'B/N',
         code: 'BN-02',
         title: 'Chispa Directa',
-        note: 'Flash directo y grano marcado capturando el instante de encender un cigarrillo.',
+        note: 'Retrato con flash directo y grano marcado capturando el instante del encendedor.',
         technique: 'Blanco y Negro // Flash Directo',
         orientation: 'vertical',
         isPortrait: true,
@@ -811,7 +782,7 @@
         category: 'B/N',
         code: 'BN-03',
         title: 'Mirada en Penumbra',
-        note: 'Primerísimo plano monocromo con reflejo en lentes y textura cruda.',
+        note: 'Primer plano en blanco y negro con reflejo en lentes y textura cruda.',
         technique: 'Blanco y Negro // Primerísimo Plano',
         orientation: 'vertical',
         isPortrait: true,
@@ -823,22 +794,22 @@
         category: 'B/N',
         code: 'BN-04',
         title: 'Gesto Sin Filtro',
-        note: 'Flash frontal crudo, sonrisa exagerada y estética punk/fanzine.',
+        note: 'Retrato expresivo con flash frontal en blanco y negro y estética fanzine.',
         technique: 'Blanco y Negro // Estética Fanzine',
         orientation: 'horizontal',
         isPortrait: true,
         isFlyer: false,
       },
 
-      // Categoría: Lo Urbano (4)
+      // Lo Urbano (4)
       {
         id: '1000093855',
         filename: '1000093855.jpg',
         category: 'Lo Urbano',
         code: 'URB-01',
         title: 'Geometría de Concreto',
-        note: 'Contrapicado arquitectónico brutalista recortado contra cielo azul limpio.',
-        technique: 'Fotografía Urbana // Arquitectura',
+        note: 'Arquitectura brutalista de concreto recortada en contrapicado contra el cielo.',
+        technique: 'Fotografía Urbana // Arquitectura Brutalista',
         orientation: 'horizontal',
         isPortrait: false,
         isFlyer: false,
@@ -849,7 +820,7 @@
         category: 'Lo Urbano',
         code: 'URB-02',
         title: 'Oprima en Emergencia',
-        note: 'Detalle urbano rojo saturado con poca profundidad de campo.',
+        note: 'Detalle urbano de botón rojo de emergencia con poca profundidad de campo.',
         technique: 'Fotografía Urbana // Detalle & Color',
         orientation: 'vertical',
         isPortrait: false,
@@ -861,7 +832,7 @@
         category: 'Lo Urbano',
         code: 'URB-03',
         title: 'Vida en la Corteza',
-        note: 'Textura orgánica y macro urbano: oruga con puntos naranjas sobre musgo y corteza oscura.',
+        note: 'Macro urbano de oruga con puntos naranjas sobre musgo y corteza oscura.',
         technique: 'Fotografía Urbana // Macro Orgánico',
         orientation: 'vertical',
         isPortrait: false,
@@ -873,22 +844,22 @@
         category: 'Lo Urbano',
         code: 'URB-04',
         title: 'Pulso de Calle',
-        note: 'Retrato urbano espontáneo y cercano con gesto expresivo.',
+        note: 'Retrato callejero espontáneo con dreadlocks y gesto cercano.',
         technique: 'Fotografía Urbana // Retrato Callejero',
         orientation: 'vertical',
         isPortrait: true,
         isFlyer: false,
       },
 
-      // Categoría: Flyers (2)
+      // Flyers (2)
       {
-        id: 'chuchocu',
-        filename: 'chucho cu.jpg',
+        id: 'chuchocu3',
+        filename: 'chucho cu_3.jpg',
         keywords: ['chucho', 'ni papel'],
         category: 'Flyers',
         code: 'FLY-01',
-        title: 'Ni Papel Ni Lugar',
-        note: 'Collage fanzine con retrato en blanco y negro granulado, barra de censura sobre los ojos, fondo geométrico amarillo/naranja y tipografía azul.',
+        title: 'NI PAPEL NI LUGAR',
+        note: 'Cartel fanzine con retrato en blanco y negro granulado, barra de censura y tipografía azul sobre fondo cálido.',
         technique: 'Fotografía + Intervención Gráfica / Collage Digital',
         orientation: 'vertical',
         isPortrait: false,
@@ -900,8 +871,8 @@
         keywords: ['gaby', 'fliyer', 'flyer', 'smoke'],
         category: 'Flyers',
         code: 'FLY-02',
-        title: 'Smoke Kills',
-        note: 'Diseño gráfico oscuro con fotografía en blanco y negro granulada, estrella roja carmesí sobre el rostro y tipografía blanca perimetral.',
+        title: 'SMOKE KILLS',
+        note: 'Diseño de flyer oscuro con retrato granulado en blanco y negro, estrella roja carmesí y tipografía perimetral.',
         technique: 'Fotografía + Intervención Gráfica / Collage Digital',
         orientation: 'vertical',
         isPortrait: false,
@@ -911,20 +882,19 @@
 
     const CATEGORIES = ['Todos', 'Trabajos de Fac', 'B/N', 'Lo Urbano', 'Flyers'];
 
-    // Estado de la aplicación
+    // Estado global
     let activeCategory = 'Todos';
     let activeLightboxList = PHOTOS;
     let currentLightboxIndex = 0;
     let pendingSinglePhotoCode = null;
-    const loadedObjectUrls = {}; // Mapa compartido code -> blobURL
-    const loadedState = {}; // Mapa compartido code -> boolean
+    const loadedObjectUrls = {};
+    const loadedState = {};
 
-    // =========================================================================
-    // 2. UTILIDADES DE FILTRADO, NORMALIZACIÓN Y FUENTE DE IMAGEN
-    // =========================================================================
+    // Utilidades
     function getFilteredPhotos() {
-      if (activeCategory === 'Todos') return PHOTOS;
-      return PHOTOS.filter((p) => p.category === activeCategory);
+      return activeCategory === 'Todos'
+        ? PHOTOS
+        : PHOTOS.filter((p) => p.category === activeCategory);
     }
 
     function getFlyersPhotos() {
@@ -942,9 +912,11 @@
         .replace(/[^a-z0-9]/g, '');
     }
 
-    // =========================================================================
-    // 3. RENDERIZADO DE FILTROS, GALERÍA Y SECCIÓN DEDICADA FLYERS
-    // =========================================================================
+    function showUploadBanner() {
+      document.getElementById('local-upload-banner').classList.remove('hidden');
+    }
+
+    // Renderizado de filtros
     function renderFilters() {
       const filterBar = document.getElementById('filter-bar');
       filterBar.innerHTML = '';
@@ -953,15 +925,15 @@
         const count = cat === 'Todos'
           ? PHOTOS.length
           : PHOTOS.filter((p) => p.category === cat).length;
-
         const isActive = cat === activeCategory;
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-selected', String(isActive));
         btn.className = isActive
           ? 'shrink-0 px-4 py-2 rounded-full bg-ink text-paper dark:bg-acid dark:text-void font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-colors'
-          : 'shrink-0 px-4 py-2 rounded-full border border-neutral-300 dark:border-[#262626] bg-transparent text-neutral-600 dark:text-[#9a9a95] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid font-mono text-xs uppercase tracking-[0.14em] transition-colors';
+          : 'shrink-0 px-4 py-2 rounded-full border border-black/15 dark:border-white/[0.12] bg-transparent text-neutral-600 dark:text-[#a1a1aa] hover:border-ink hover:text-ink dark:hover:border-acid dark:hover:text-acid font-mono text-xs uppercase tracking-[0.14em] transition-colors';
         btn.textContent = `${cat} (${count})`;
 
         btn.addEventListener('click', () => {
@@ -974,26 +946,25 @@
       });
     }
 
+    // Renderizado de Galería
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
       const items = getFilteredPhotos();
       grid.innerHTML = '';
 
       items.forEach((photo, idx) => {
-        const isHorizontal = photo.orientation === 'horizontal';
-        const spanClass = isHorizontal ? 'sm:col-span-2' : 'col-span-1';
         const aspectClass = photo.isFlyer
           ? 'aspect-[3/4]'
-          : isHorizontal
-            ? 'aspect-[16/10]'
+          : photo.orientation === 'horizontal'
+            ? 'aspect-[4/3]'
             : 'aspect-[4/5]';
         const imgFitClass = photo.isFlyer
           ? 'object-contain p-2 bg-[#111111]'
           : `object-cover ${photo.isPortrait ? 'object-top' : 'object-center'}`;
 
         const card = document.createElement('article');
-        card.className = `card-enter group relative rounded-2xl overflow-hidden border border-neutral-300 dark:border-[#262626] bg-paperAlt dark:bg-surface ${spanClass} cursor-pointer transition-colors hover:border-ink dark:hover:border-acid`;
-        card.style.animationDelay = `${idx * 35}ms`;
+        card.className = 'card-enter group relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface cursor-pointer transition-colors hover:border-ink dark:hover:border-acid flex flex-col';
+        card.style.animationDelay = `${idx * 30}ms`;
 
         card.innerHTML = `
           <div class="relative w-full ${aspectClass} overflow-hidden bg-neutral-200 dark:bg-[#111111]">
@@ -1001,46 +972,42 @@
               src="${getPhotoSrc(photo)}"
               alt="${photo.title} — ${photo.category}"
               loading="lazy"
-              class="gallery-img w-full h-full ${imgFitClass} transition-transform duration-500 group-hover:scale-[1.02]"
+              class="gallery-img w-full h-full ${imgFitClass} transition-transform duration-500 group-hover:scale-[1.03]"
             />
 
-            <!-- Estado editorial limpio si el archivo local aún no carga -->
-            <div class="fallback-box hidden absolute inset-0 p-6 flex flex-col justify-between bg-paperAlt dark:bg-surface">
-              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em]">
+            <!-- Fallback si la imagen local no está disponible en vista previa -->
+            <div class="fallback-box hidden absolute inset-0 p-6 flex flex-col justify-between bg-neutral-100 dark:bg-surface">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
                 <span class="text-ink dark:text-acid font-semibold">${photo.code}</span>
-                <span class="text-neutral-500 dark:text-[#9a9a95]">${photo.category}</span>
+                <span class="text-neutral-500 dark:text-[#a1a1aa]">${photo.category}</span>
               </div>
               <div class="space-y-2 text-center my-auto px-2">
-                <p class="font-display text-xl font-bold uppercase text-ink dark:text-[#f4f4f0]">${photo.title}</p>
-                <p class="font-mono text-[11px] text-neutral-500 dark:text-[#9a9a95] break-all">${photo.filename}</p>
-                <span class="inline-block mt-2 px-3.5 py-1.5 rounded-full border border-neutral-400 dark:border-[#262626] font-mono text-[10px] uppercase tracking-[0.14em] text-ink dark:text-acid">
-                  Clic para cargar archivo
+                <p class="font-display text-lg font-bold uppercase text-ink dark:text-[#f5f5f5]">${photo.title}</p>
+                <p class="font-mono text-[11px] text-neutral-500 dark:text-[#a1a1aa] break-all">${photo.filename}</p>
+                <span class="inline-block mt-2 px-3 py-1.5 rounded-full border border-black/20 dark:border-white/[0.15] font-mono text-[10px] uppercase tracking-[0.14em] text-ink dark:text-acid">
+                  Clic para cargar foto
                 </span>
               </div>
-              <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-600 text-right">
-                ${photo.isFlyer ? 'cartel / flyer' : photo.orientation}
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 text-right">
+                ${photo.isFlyer ? 'flyer' : photo.orientation}
               </div>
             </div>
 
-            <!-- Etiqueta superior flotante -->
-            <div class="photo-badge absolute top-3 left-3 px-2.5 py-1 rounded-full bg-void/75 backdrop-blur-sm text-[#f4f4f0] font-mono text-[10px] uppercase tracking-[0.16em]">
+            <div class="photo-badge absolute top-3 left-3 px-2.5 py-1 rounded-full bg-void/80 backdrop-blur-sm text-[#f5f5f5] font-mono text-[10px] uppercase tracking-[0.16em]">
               ${photo.code}
             </div>
           </div>
 
-          <!-- Pie editorial de tarjeta -->
-          <div class="p-4 sm:p-5 flex items-start justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
-                ${photo.category}
-              </p>
-              <h3 class="font-display text-lg font-bold uppercase truncate">
-                ${photo.title}
-              </h3>
-              <p class="text-xs text-neutral-600 dark:text-[#9a9a95] font-light line-clamp-2">
-                ${photo.note}
-              </p>
-            </div>
+          <div class="p-4 sm:p-5 space-y-1 flex-1">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
+              ${photo.category}
+            </p>
+            <h3 class="font-display text-lg font-bold uppercase truncate">
+              ${photo.title}
+            </h3>
+            <p class="text-xs text-neutral-600 dark:text-[#a1a1aa] font-light line-clamp-2">
+              ${photo.note}
+            </p>
           </div>
         `;
 
@@ -1060,6 +1027,7 @@
           imgEl.classList.add('hidden');
           fallbackEl.classList.remove('hidden');
           badgeEl.classList.add('hidden');
+          showUploadBanner();
         });
 
         card.addEventListener('click', () => {
@@ -1075,6 +1043,7 @@
       });
     }
 
+    // Renderizado de Sección 02 — Flyers
     function renderFlyersSection() {
       const flyersGrid = document.getElementById('flyers-grid');
       const flyers = getFlyersPhotos();
@@ -1082,60 +1051,49 @@
 
       flyers.forEach((flyer, idx) => {
         const card = document.createElement('article');
-        card.className = 'group rounded-2xl overflow-hidden border border-neutral-300 dark:border-[#262626] bg-paperAlt dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors cursor-pointer flex flex-col';
+        card.className = 'group rounded-2xl overflow-hidden border border-black/10 dark:border-white/[0.12] bg-white dark:bg-surface hover:border-ink dark:hover:border-acid transition-colors cursor-pointer flex flex-col';
 
         card.innerHTML = `
-          <!-- Contenedor de póster completo sin recortar texto de bordes -->
           <div class="relative w-full aspect-[2/3] bg-[#111111] flex items-center justify-center overflow-hidden">
             <img
               src="${getPhotoSrc(flyer)}"
-              alt="${flyer.title} — Flyer gráfico"
+              alt="${flyer.title} — Flyer"
               loading="lazy"
               class="flyer-img w-full h-full object-contain p-3 sm:p-4 transition-transform duration-500 group-hover:scale-[1.02]"
             />
 
-            <!-- Fallback elegante si el archivo local aún no carga -->
-            <div class="flyer-fallback hidden absolute inset-0 p-8 flex flex-col justify-between bg-paperAlt dark:bg-surface">
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+            <div class="flyer-fallback hidden absolute inset-0 p-8 flex flex-col justify-between bg-neutral-100 dark:bg-surface">
+              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em]">
                 <span class="text-ink dark:text-acid font-semibold">${flyer.code}</span>
-                <span class="text-neutral-500 dark:text-[#9a9a95]">Cartel / Flyer</span>
+                <span class="text-neutral-500 dark:text-[#a1a1aa]">Flyer</span>
               </div>
               <div class="space-y-2.5 text-center my-auto px-3">
-                <p class="font-display text-2xl sm:text-3xl font-bold uppercase text-ink dark:text-[#f4f4f0]">${flyer.title}</p>
-                <p class="font-mono text-xs text-neutral-500 dark:text-[#9a9a95] break-all">${flyer.filename}</p>
-                <span class="inline-block mt-3 px-4 py-2 rounded-full border border-neutral-400 dark:border-[#262626] font-mono text-[11px] uppercase tracking-[0.14em] text-ink dark:text-acid">
+                <p class="font-display text-2xl font-bold uppercase text-ink dark:text-[#f5f5f5]">${flyer.title}</p>
+                <p class="font-mono text-xs text-neutral-500 dark:text-[#a1a1aa] break-all">${flyer.filename}</p>
+                <span class="inline-block mt-3 px-4 py-2 rounded-full border border-black/20 dark:border-white/[0.15] font-mono text-[11px] uppercase tracking-[0.14em] text-ink dark:text-acid">
                   Clic para cargar flyer
                 </span>
               </div>
-              <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-600 text-right">
-                Formato Completo
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400 text-right">
+                Cartel Completo
               </div>
             </div>
 
-            <div class="flyer-badge absolute top-4 left-4 px-3 py-1 rounded-full bg-void/80 backdrop-blur-sm text-acid font-mono text-[11px] font-semibold uppercase tracking-[0.18em] border border-[#262626]">
+            <div class="flyer-badge absolute top-4 left-4 px-3 py-1 rounded-full bg-void/85 backdrop-blur-sm text-acid font-mono text-[11px] font-semibold uppercase tracking-[0.18em] border border-white/[0.12]">
               ${flyer.code}
             </div>
           </div>
 
-          <!-- Ficha editorial del cartel -->
-          <div class="p-6 sm:p-7 space-y-2.5 flex-1 flex flex-col justify-between border-t border-neutral-300/80 dark:border-[#262626]">
+          <div class="p-6 sm:p-7 space-y-2.5 flex-1 flex flex-col justify-between border-t border-black/10 dark:border-white/[0.12]">
             <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">
-                  ${flyer.code} // FLYER
-                </span>
-                <span class="font-mono text-[11px] text-neutral-500 dark:text-[#9a9a95]">
-                  Ver completo ↗
-                </span>
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="uppercase tracking-[0.18em] text-neutral-500 dark:text-acid">${flyer.code} // FLYER</span>
+                <span class="text-neutral-500 dark:text-[#a1a1aa]">Abrir ↗</span>
               </div>
-              <h3 class="font-display text-2xl font-bold uppercase">
-                ${flyer.title}
-              </h3>
-              <p class="text-sm text-neutral-600 dark:text-[#9a9a95] font-light leading-relaxed">
-                ${flyer.note}
-              </p>
+              <h3 class="font-display text-2xl font-bold uppercase">${flyer.title}</h3>
+              <p class="text-sm text-neutral-600 dark:text-[#a1a1aa] font-light leading-relaxed">${flyer.note}</p>
             </div>
-            <p class="pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-[#9a9a95] border-t border-neutral-300/60 dark:border-[#262626]">
+            <p class="pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-[#a1a1aa] border-t border-black/10 dark:border-white/[0.12]">
               ${flyer.technique}
             </p>
           </div>
@@ -1157,6 +1115,7 @@
           imgEl.classList.add('hidden');
           fallbackEl.classList.remove('hidden');
           badgeEl.classList.add('hidden');
+          showUploadBanner();
         });
 
         card.addEventListener('click', () => {
@@ -1177,9 +1136,7 @@
       renderFlyersSection();
     }
 
-    // =========================================================================
-    // 4. CARGADOR INTELIGENTE DE FOTOS LOCALES (MASIVO E INDIVIDUAL)
-    // =========================================================================
+    // Cargador inteligente de archivos locales
     const bulkBtn = document.getElementById('bulk-upload-btn');
     const bulkInput = document.getElementById('bulk-photo-input');
     const singleInput = document.getElementById('single-photo-input');
@@ -1197,7 +1154,6 @@
         const lowerName = file.name.toLowerCase();
         const normFile = normalizeName(file.name);
 
-        // Empareja por nombre exacto, normalizado, ID base o palabras clave (chucho, gaby, fliyer, etc.)
         const match = PHOTOS.find((p) => {
           if (p.filename.toLowerCase() === lowerName) return true;
           if (normalizeName(p.filename) === normFile) return true;
@@ -1218,8 +1174,8 @@
 
       uploadStatus.classList.remove('hidden');
       uploadStatus.textContent = matchedCount > 0
-        ? `${matchedCount} archivo(s) cargado(s)`
-        : 'Sin coincidencias por nombre; haz clic en una tarjeta para cargarlo.';
+        ? `${matchedCount} foto(s) cargada(s)`
+        : 'Sin coincidencias automáticas; haz clic en una tarjeta individual.';
 
       renderAllMedia();
       bulkInput.value = '';
@@ -1239,9 +1195,7 @@
       renderAllMedia();
     });
 
-    // =========================================================================
-    // 5. LIGHTBOX INTERACTIVO (TECLADO, BOTONES Y SWIPE TÁCTIL)
-    // =========================================================================
+    // Lightbox modal interactivo
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
     const lbCode = document.getElementById('lb-code');
@@ -1319,16 +1273,13 @@
       }
     }, { passive: true });
 
-    // =========================================================================
-    // 6. TEMA CLARO/OSCURO Y MENÚ MÓVIL
-    // =========================================================================
+    // Interruptor de tema oscuro / claro
     const htmlEl = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-
-    themeToggle.addEventListener('click', () => {
+    document.getElementById('theme-toggle').addEventListener('click', () => {
       htmlEl.classList.toggle('dark');
     });
 
+    // Menú móvil
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const menuOpenIcon = document.getElementById('menu-open-icon');
@@ -1342,17 +1293,14 @@
     }
 
     mobileMenuBtn.addEventListener('click', () => {
-      const isClosed = mobileMenu.classList.contains('hidden');
-      setMobileMenu(isClosed);
+      setMobileMenu(mobileMenu.classList.contains('hidden'));
     });
 
     document.querySelectorAll('.mobile-link').forEach((link) => {
       link.addEventListener('click', () => setMobileMenu(false));
     });
 
-    // =========================================================================
-    // 7. COPIADO RÁPIDO AL PORTAPAPELES (CONTACTO DIRECTO)
-    // =========================================================================
+    // Copiado rápido al portapapeles compatible con iframes
     function copyToClipboard(text, btn) {
       try {
         const tempInput = document.createElement('textarea');
@@ -1377,9 +1325,7 @@
       } catch (_) {}
     }
 
-    // =========================================================================
-    // 8. INICIALIZACIÓN
-    // =========================================================================
+    // Inicialización
     document.getElementById('current-year').textContent = new Date().getFullYear();
     renderFilters();
     renderAllMedia();
